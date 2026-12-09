@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Your Reel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #17152f, #30205b, #151a35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 32px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ff4d8d, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 15px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #c5bfdc;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #eee9ff;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #b58aff;
+    box-shadow: 0 0 0 3px rgba(181,138,255,0.15);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #aaa3c2;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.upload-box {
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 16px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.04);
+}
+
+.upload-box:hover {
+    border-color: #c084fc;
+    background: rgba(192,132,252,0.1);
+}
+
+.upload-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.upload-box h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.upload-box p {
+    color: #bcb5d2;
+    font-size: 12px;
+}
+
+#media {
+    display: none;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 15px;
+    background: #111;
+}
+
+.file-name {
+    font-size: 12px;
+    color: #d5c3ff;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff4d8d, #9456f5);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(181,80,255,0.3);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.progress-container {
+    display: none;
+    margin-top: 18px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff4d8d, #a78bfa);
+    transition: width 0.2s;
+}
+
+#status {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 12px;
+    color: #d7c8ff;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #928ba9;
+    font-size: 12px;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 23px 18px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🎬</div>
+        <h1>Upload Your Reel</h1>
+        <p>Share your creativity with the world</p>
+    </div>
+
+    <form id="uploadForm" action="upload.php">
+
+        <div class="form-group">
+            <label for="name">Reel Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your reel name..."
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="caption">Caption</label>
+            <textarea
+                id="caption"
+                name="caption"
+                placeholder="Write something about your reel..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Upload Image or Video</label>
+
+            <label for="media" class="upload-box">
+                <div class="upload-icon">📸</div>
+                <h3>Choose Media File</h3>
+                <p>Click here to browse image or video</p>
+                <p style="margin-top:8px;">JPG, PNG, MP4, MOV</p>
+            </label>
+
+            <input
+                type="file"
+                id="media"
+                name="media"
+                accept="image/*,video/*"
+                required
+            >
+
+            <div class="file-name" id="fileName"></div>
+
+            <img id="preview" alt="Image preview">
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+            🚀 Upload Reel
+        </button>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <div id="status"></div>
+
+    </form>
+
+    <div class="footer">
+        Made with ❤️ for creators
+    </div>
+
+</div>
+
+<script>
+const mediaInput = document.getElementById("media");
+const preview = document.getElementById("preview");
+const fileName = document.getElementById("fileName");
+
+let previewURL = null;
+
+mediaInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (previewURL) {
+        URL.revokeObjectURL(previewURL);
+        previewURL = null;
+    }
+
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    fileName.textContent = "";
+
+    if (!file) return;
+
+    fileName.textContent = "Selected: " + file.name;
+
+    if (file.type.startsWith("image/")) {
+        previewURL = URL.createObjectURL(file);
+        preview.src = previewURL;
+        preview.style.display = "block";
+    }
+    else if (file.type.startsWith("video/")) {
+        previewURL = URL.createObjectURL(file);
+        preview.outerHTML =
+            '<video id="preview" controls style="display:block;width:100%;max-height:320px;object-fit:contain;border-radius:12px;margin-top:15px;background:#111"></video>';
+
+        const videoPreview = document.getElementById("preview");
+        videoPreview.src = previewURL;
+    }
+});
+
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("status");
+    const progressContainer = document.getElementById("progressContainer");
+    const progress = document.getElementById("progress");
+
+    const file = mediaInput.files[0];
+
+    if (!file) {
+        status.textContent = "Please select an image or video.";
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    const xhr = new XMLHttpRequest();
+
+    btn.disabled = true;
+    btn.textContent = "Uploading...";
+    status.textContent = "Please wait, uploading your reel...";
+    progressContainer.style.display = "block";
+    progress.style.width = "0%";
+
+    xhr.open("POST", "upload.php", true);
+
+    xhr.upload.addEventListener("progress", function(e) {
+        if (e.lengthComputable) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            progress.style.width = percent + "%";
+            status.textContent = "Uploading... " + percent + "%";
+        }
+    });
+
+    xhr.onload = function() {
+
+        btn.disabled = false;
+        btn.textContent = "🚀 Upload Reel";
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+                const result = JSON.parse(xhr.responseText);
+
+                if (result.success) {
+                    status.textContent = result.message || "Reel uploaded successfully! 🎉";
+                    form.reset();
+                    fileName.textContent = "";
+                    preview.style.display = "none";
+                    preview.removeAttribute("src");
+                    progress.style.width = "100%";
+                    if (previewURL) URL.revokeObjectURL(previewURL);
+                    previewURL = null;
+                } else {
+                    status.textContent = result.message || "Upload failed.";
+                }
+            } catch (error) {
+                status.textContent = "Server response was invalid.";
+            }
+        } else {
+            status.textContent = "Upload failed. Please try again.";
+        }
+    };
+
+    xhr.onerror = function() {
+        btn.disabled = false;
+        btn.textContent = "🚀 Upload Reel";
+        status.textContent = "Network error. Please try again.";
+    };
+
+    xhr.send(formData);
+
+});
+</script>
+
+</body>
+</html>
